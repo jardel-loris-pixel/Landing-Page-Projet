@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Calistoga&display=swap" rel="stylesheet">
+
+    <title>Projet - Votre solution de networking digitale</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        .hero {
+            background-image: url("computer-background.png");
+            background-size: cover;
+            min-height: 100vh;
+            padding: 10px 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(88, 28, 135, 0.4) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content {
+            text-align: left;
+            padding: 60px 0;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            opacity: 0.9;
+            text-transform: uppercase;
+        }
+
+        h1, h2 {
+            font-family: 'Ubuntu', sans-serif;
+            font-size: 60px;
+            line-height: 1.2;
+            margin-bottom: 30px;
+            font-weight: 700;
+        }
+
+        .description {
+            font-size: 20px;
+            line-height: 1.6;
+            margin-bottom: 50px;
+            opacity: 0.95;
+            max-width: 600px;
+        }
+
+        .hero img{
+          position: relative;
+          left: 20%  ;
+        }
+
+        
+        .cta-section {
+            background: rgba(18, 0, 13, 0.05);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            border-radius: 20px;
+            max-width: 600px;
+        }
+
+        .cta-text {
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .email-form {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .email-input {
+            flex: 1;
+            min-width: 200px;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            background: #fff;
+        }
+
+        .submit-btn {
+            padding: 15px 40px;
+            background: #891069;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background: #7c3aed;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(139, 92, 246, 0.3);
+        }
+
+        .features {
+            background: #0a0118;
+            padding: 80px 10px 10px;
+        }
+
+        .feature {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 60px;
+            gap: 30px;
+        }
+
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            background: #8b5cf6;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .feature-icon::after {
+            content: '✓';
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .feature-content h2 {
+            font-size: 42px;
+            margin-bottom: 15px;
+            line-height: 1.2;
+            margin-left: 3.5rem;
+        }
+
+        .feature-content p {
+            font-size: 20px;
+            line-height: 1.6;
+            opacity: 0.9;
+            margin-left: 3.5rem;
+        }
+
+        .feature img {
+          padding-top: 1vh;
+          width: 10vw;
+          position: absolute;
+          border-left: 0rem;
+        }
+
+        .final-cta {
+            background: linear-gradient(160deg, #060013 0%, #0052a4 100%);
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .final-cta h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .final-cta p {
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .footer-link {
+            margin-top: 30px;
+        }
+
+        .footer-link a {
+            color: #8b5cf6;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+
+        .footer-link p {
+            font-size: 20px;
+        }
+
+        .footer-link a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 36px;
+            }
+
+            .hero{background-image: url("phone-background1.png");}
+
+            .description {
+                font-size: 20px;
+            }
+
+            .feature {
+                flex-direction: column;
+            }
+
+            .feature-content h2 {
+                font-size: 32px;
+            }
+
+            .email-form {
+                flex-direction: column;
+            }
+
+            .email-input, .submit-btn {
+                width: 100%;
+            }
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #8b5cf6;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+  <!-------------------------------------------- Hero ------------------------------------->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <p class="subtitle">Le futur du networking professionnel</p>
+                <h1>Projet: Votre solution<br>de networking digitale.</h1>
+                <p class="description">
+                    Dites au revoir aux cartes de visite papier.<br> Créez des connexions durables avec des cartes de visite connectées,<br> reliées à un journal intelligent conçu pour les entrepreneurs qui voient grand.
+                </p>
+                
+                <div class="img">
+                    <img src="illustration2.png" width="80%">
+                </div>
+
+                <div class="cta-section">
+                    <p class="cta-text">
+                        Envie de participer à cette aventure qui ne fait que commencer?<br>
+                        En saisissant votre adresse mail, je vous emmène avec moi dans l'évolution de ce projet.
+                    </p>
+                    <form class="email-form" id="emailForm1">
+                        <input type="email" class="email-input" placeholder="you@example.com" required>
+                        <button type="submit" class="submit-btn">Submit</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-------------------------------------------- Features  ------------------------------------->
+    <section class="features">
+        <div class="container">
+            <div class="feature">
+                
+                <div class="feature-content">
+                    <img src="ico.png">
+                    <h2>Tous Vos Contacts,<br>Un Seul Endroit</h2>
+                    <p>Organisez chaque connexion sans effort. Fini les cartes de visite perdues ou les relances oubliées.</p>
+                </div>
+            </div>
+
+            <div class="feature">
+                
+                <div class="feature-content">
+                    <img src="ico.png">
+                    <h2>Accès Simple et<br>Rapide</h2>
+                    <p>Retrouvez n'importe quel contact en quelques secondes. Recherchez, filtrez et connectez-vous à la vitesse des affaires.</p>
+                </div>
+            </div>
+
+            <div class="feature">
+                
+                <div class="feature-content">
+                    <img src="ico.png">
+                    <h2>Une identité:<br>la vôtre</h2>
+                    <p>Je vous propose une carte de visite et un site portfolio 100% personnalisés pour vous différencier</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-------------------------------------------- Final CTA ------------------------------------->
+    <section class="final-cta">
+        <div class="container">
+            <h2>Prêt à transformer<br>votre réseau?</h2>
+            <p>Rejoignez l'aventure</p>
+            <form class="email-form" id="emailForm2" style="max-width: 600px; margin: 0 auto;">
+                <input type="email" class="email-input" placeholder="you@example.com" required>
+                <button type="submit" class="submit-btn">Submit</button>
+            </form>
+            <div class="footer-link">
+                <p>Besoin de me contacter?</p>
+                <a href="https://jardel-loris-pixel.github.io/">Accédez à mes infos</a>
+            </div>
+        </div>
+    </section>
+
+    <div class="toast" id="toast">Merci! Votre email a été enregistré.</div>
+
+    <script>
+        function showToast() {
+            const toast = document.getElementById('toast');
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        document.getElementById('emailForm1').addEventListener('submit', (e) => {
+            e.preventDefault();
+            showToast();
+            e.target.reset();
+        });
+
+        document.getElementById('emailForm2').addEventListener('submit', (e) => {
+            e.preventDefault();
+            showToast();
+            e.target.reset();
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
